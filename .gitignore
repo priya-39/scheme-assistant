@@ -18,3 +18,7 @@ __pycache__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Generated document chunks and vector index
+data/processed/chunks.json
+data/processed/faiss.index

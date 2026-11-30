@@ -12,8 +12,8 @@ SOURCES_FILE = BASE_DIR / "data" / "sources.csv"
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 # Chunk settings
-CHUNK_SIZE = 800
-CHUNK_OVERLAP = 100
+CHUNK_SIZE = 300
+CHUNK_OVERLAP = 75
 
 
 def load_sources():
