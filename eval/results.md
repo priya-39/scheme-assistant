@@ -245,7 +245,7 @@ Remaining limitations:
 - Consider reranking retrieved passages.
 - Evaluate additional government schemes and documents.
 - Test more unrelated and ambiguous questions.
-- Improve API error handling and migrate to the maintained Google Gen AI SDK.
+- Improve API error handling for quota limits and request timeouts.
 - Expand the evaluation dataset and measure retrieval precision and recall.
 
 ## 13. Final Conclusion
@@ -259,3 +259,57 @@ The latest end-to-end tests successfully covered PM-JAY, Sukanya Samriddhi Yojan
 The selected chunk configuration is 300 tokens with 75-token overlap, producing 2,244 chunks.
 
 The system is functionally working for the tested scenarios. Further improvements can focus on retrieval ranking, broader evaluation and API reliability.
+
+---
+
+## 14. Additional Hindi Retrieval Evaluation — 13 December 2026
+
+### Evaluation Setup
+
+Five Hindi/mixed-language questions were tested using the existing retrieval pipeline.
+
+- Embedding Model: `paraphrase-multilingual-MiniLM-L12-v2`
+- Vector Database: FAISS
+- Similarity Metric: Cosine Similarity
+- Total Chunks: 2,244
+- Top-K: 3
+- Similarity Threshold for comparison: 0.45
+
+### Results
+
+| Scheme | Best Similarity Score | Correct Scheme in Top 3 |
+|---|---:|---|
+| PM-KISAN | 0.7340 | Pass |
+| Sukanya Samriddhi | 0.6400 | Pass |
+| PM-JAY | 0.6866 | Pass |
+| PMJDY | 0.6930 | Pass |
+| PMAY Urban 2.0 | 0.6955 | Pass |
+
+- Correct scheme retrieved: 5/5.
+- All five queries scored above the 0.45 threshold.
+- The Sukanya opening-age passage appeared at Rank 2.
+- The PM-JAY coverage passage appeared at Rank 1.
+- The PMAY eligibility query retrieved the correct scheme, but the Top 3 did not clearly contain the exact eligibility passage.
+
+### Unrelated Query Comparison
+
+| Question | Best Similarity Score | Threshold Comparison |
+|---|---:|---|
+| Who is the Prime Minister of Japan? | 0.4156 | Below 0.45 |
+| What is the capital of France? | 0.3069 | Below 0.45 |
+
+Both unrelated queries scored below the current threshold.
+
+### Observations and Limitations
+
+1. All five Hindi/mixed-language queries retrieved the correct scheme within the Top 3.
+2. The lowest Hindi similarity score was 0.6400, above the current threshold.
+3. Correct scheme retrieval does not guarantee that the exact answer-bearing passage is ranked first.
+4. The evaluation script measures retrieval scores; threshold rejection is applied separately in the Streamlit application.
+5. This is a small manually prepared evaluation set and does not establish statistically representative accuracy or an optimal threshold.
+
+### Threshold Decision
+
+The existing similarity threshold of 0.45 is retained.
+
+The tested Hindi queries scored above the threshold, while the two unrelated queries scored below it. Further testing with more relevant, ambiguous and unrelated questions is required before considering threshold optimization.
