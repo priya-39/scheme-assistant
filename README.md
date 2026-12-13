@@ -97,6 +97,16 @@ Additional Hindi retrieval testing retrieved the correct scheme within the Top 3
 - **Document Freshness:** Answers depend on the versions of source documents included in the collection. Updated government guidelines may not be reflected until the documents are refreshed.
 - **Evaluation Scope:** Current evaluation uses a small manually prepared question set and does not establish production-level accuracy.
 
+## Future Improvements
+
+- **Improved Retrieval:** Experiment with reranking techniques to improve the ranking of answer-bearing passages.
+- **Hindi Query Processing:** Explore Hindi text normalization and preprocessing to improve multilingual retrieval.
+- **Expanded Document Collection:** Include more official government scheme documents and updated guidelines.
+- **Advanced Chunking:** Experiment with paragraph-based and semantic chunking strategies to preserve contextual information.
+- **Comprehensive Evaluation:** Expand the test dataset and evaluate retrieval using metrics such as Precision@K, Recall@K and MRR.
+- **Error Handling:** Improve handling of Gemini API timeouts, quota limits and service availability.
+- **OCR Support:** Integrate OCR to extract text from scanned government documents.
+
 ## Project Structure
 
 ```text
