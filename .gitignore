@@ -22,3 +22,7 @@ Thumbs.db
 # Generated document chunks and vector index
 data/processed/chunks.json
 data/processed/faiss.index
+
+# Temporary testing and backup files
+src/test_gemini.py
+data/processed/chunks_backup.json
