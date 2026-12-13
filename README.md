@@ -102,6 +102,18 @@ Create and activate a virtual environment:
 python -m venv .venv
 ```
 
+**Windows PowerShell:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Linux/macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
 Install the required packages:
 
 ```bash
@@ -158,6 +170,8 @@ These results measure retrieval performance, not the accuracy of Gemini-generate
 
 ## Project Status
 
-The PDF ingestion pipeline, multilingual semantic retrieval system, FAISS indexing, Gemini integration, command-line application, and Streamlit interface have been implemented.
+The core Government Scheme Assistant has been implemented, including PDF ingestion, multilingual semantic retrieval, FAISS vector indexing, Gemini-based answer generation, and a Streamlit web interface.
 
-The project is currently undergoing retrieval evaluation and answer-generation improvements.
+The application has been tested with English and Hindi queries across multiple government schemes. Retrieval evaluation and source attribution have been completed for the current document collection.
+
+Known limitations include Gemini API quota restrictions and occasional request timeouts. Further improvements can focus on retrieval accuracy, answer evaluation, and API reliability.
