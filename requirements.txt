@@ -3,5 +3,5 @@ pymupdf
 sentence-transformers
 faiss-cpu
 numpy
-google-generativeai
+google-genai
 python-dotenv

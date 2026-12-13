@@ -1,12 +1,17 @@
 import os
-import google.generativeai as genai
 from dotenv import load_dotenv
+from google import genai
 
 load_dotenv()
 
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+API_KEY = os.getenv("GEMINI_API_KEY")
 
-model = genai.GenerativeModel("gemini-3.8-flash")
+if not API_KEY:
+    raise ValueError("GEMINI_API_KEY is missing. Check your environment variables.")
+
+client = genai.Client(api_key=API_KEY)
+
+MODEL_NAME = "gemini-3.8-flash"
 
 
 def generate_answer(question, context):
@@ -30,6 +35,12 @@ Question:
 Answer:
 """
 
-    response = model.generate_content(prompt)
+    response = client.models.generate_content(
+        model=MODEL_NAME,
+        contents=prompt
+    )
+
+    if not response.text:
+        raise ValueError("Gemini returned an empty response.")
 
     return response.text
