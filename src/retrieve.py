@@ -16,8 +16,23 @@ INDEX_FILE = PROCESSED_DIR / "faiss.index"
 MODEL_NAME = "paraphrase-multilingual-MiniLM-L12-v2"
 
 def load_chunks():
+
+    # If chunks.json does not exist, generate it from PDFs
+    if not CHUNKS_FILE.exists():
+        print("Chunks file not found. Running PDF ingestion...")
+
+        from ingest import main as run_ingestion
+        run_ingestion()
+
+    # Load generated chunks
     with open(CHUNKS_FILE, "r", encoding="utf-8") as file:
         chunks = json.load(file)
+
+    if not chunks:
+        raise ValueError("No chunks were generated. Please check the PDF files.")
+
+    print("Total chunks loaded:", len(chunks))
+
     return chunks
 
 def build_index(chunks, model):
